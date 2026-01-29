@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hiệp Hợp Vì Bảo Vệ Môi Trường – Tương Lai Xanh</title>
+
+    <!-- SEO -->
+    <meta name="description" content="Chung tay bảo vệ môi trường vì một tương lai xanh, sạch và bền vững.">
+    <meta name="keywords" content="bảo vệ môi trường, môi trường xanh, tái chế, biến đổi khí hậu">
+    <meta name="author" content="Hiệp Hợp Vì Bảo Vệ Môi Trường">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Hiệp Hợp Vì Bảo Vệ Môi Trường">
+    <meta property="og:description" content="Vì một Trái Đất xanh – sạch – bền vững">
+    <meta property="og:type" content="website">
+
+    <!-- Google Fonts: Sử dụng Roboto cho thân thiện và dễ đọc -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Roboto', Arial, sans-serif; /* Phông chữ Roboto thân thiện, dễ đọc */
+            margin: 0;
+            padding: 0;
+            color: #333;
+            line-height: 1.7; /* Tăng line-height cho dễ đọc */
+            background-color: #F4F6F3;
+            background-image: url("https://www.transparenttextures.com/patterns/leaf.png");
+            font-size: 16px; /* Cỡ chữ cơ bản */
+        }
+
+        /* Floating leaves */
+        .leaf {
+            position: fixed;
+            top: -50px;
+            font-size: 24px; /* Tăng cỡ lá */
+            opacity: 0.4;
+            pointer-events: none;
+            animation: fall 25s linear infinite;
+        }
+        .leaf:nth-child(1) { left: 10%; animation-duration: 22s; }
+        .leaf:nth-child(2) { left: 45%; animation-duration: 28s; }
+        .leaf:nth-child(3) { left: 80%; animation-duration: 26s; }
+
+        @keyframes fall {
+            from { transform: translateY(0) rotate(0deg); }
+            to { transform: translateY(120vh) rotate(360deg); }
+        }
+
+        header {
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            color: #fff;
+            text-align: center;
+            padding: 100px 20px; /* Tăng padding cho bố cục rộng hơn */
+            opacity: 0;
+            transform: translateY(20px);
+            transition: 0.6s;
+        }
+        header h1 {
+            font-size: 2.8em; /* Tăng cỡ chữ tiêu đề */
+            margin: 0 0 20px 0;
+        }
+        header p {
+            font-size: 1.3em; /* Tăng cỡ chữ đoạn văn */
+            margin: 10px 0;
+        }
+        header.visible { opacity: 1; transform: translateY(0); }
+
+        section {
+            max-width: 1100px; /* Giảm max-width một chút cho bố cục cân đối hơn */
+            margin: 40px auto; /* Tăng margin cho khoảng cách */
+            padding: 35px; /* Tăng padding cho nội dung rộng rãi hơn */
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: 0.6s;
+        }
+        section h2 {
+            color: #2E7D32;
+            border-bottom: 2px solid #A5D6A7;
+            padding-bottom: 15px;
+            font-size: 2.2em; /* Tăng cỡ chữ h2 */
+            margin-bottom: 20px;
+        }
+        section h3 {
+            color: #1565C0;
+            font-size: 1.5em; /* Tăng cỡ chữ h3 */
+            margin-top: 30px;
+        }
+        section p {
+            font-size: 1.1em; /* Tăng cỡ chữ đoạn văn */
+            margin: 15px 0;
+        }
+        section.visible { opacity: 1; transform: translateY(0); }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        ul li {
+            padding-left: 30px; /* Tăng padding cho icon */
+            margin: 12px 0; /* Tăng margin cho khoảng cách */
+            position: relative;
+            font-size: 1.1em; /* Tăng cỡ chữ list */
+        }
+        ul li::before {
+            content: "🌿";
+            position: absolute;
+            left: 0;
+            transition: transform 0.2s ease;
+        }
+        ul li:hover::before { transform: scale(1.2); }
+
+        .highlight {
+            background: #E8F5E9;
+            padding: 20px; /* Tăng padding */
+            border-left: 5px solid #4CAF50;
+            border-radius: 6px;
+            margin-top: 20px;
+            font-size: 1.1em; /* Tăng cỡ chữ */
+        }
+
+        .wave {
+            overflow: hidden;
+            line-height: 0;
+        }
+        .wave svg {
+            display: block;
+            width: 100%;
+            height: 80px;
+        }
+
+        #gallery {
+            background-image: url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e");
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            color: #fff;
+        }
+        #gallery h2 {
+            color: #fff;
+            border-color: rgba(255,255,255,0.6);
+        }
+
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px; /* Tăng gap */
+            justify-content: center;
+        }
+        .gallery img {
+            max-width: 300px; /* Tăng max-width cho hình ảnh lớn hơn */
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+        }
+        .gallery img:hover { transform: scale(1.05); }
+
+        .cta {
+            display: inline-block;
+            background: #2E7D32;
+            color: #fff;
+            padding: 18px 40px; /* Tăng padding cho nút lớn hơn */
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 25px;
+            box-shadow: 0 0 18px rgba(76, 175, 80, 0.6);
+            transition: 0.3s;
+            font-size: 1.2em; /* Tăng cỡ chữ nút */
+        }
+        .cta:hover {
+            background: #FBC02D;
+            box-shadow: 0 0 28px rgba(251, 192, 45, 0.8);
+            transform: translateY(-3px);
+        }
+
+        footer {
+            background: #8D6E63;
+            color: #fff;
+            text-align: center;
+            padding: 40px; /* Tăng padding */
+            opacity: 0;
+            transform: translateY(20px);
+            transition: 0.6s;
+        }
+        footer p {
+            font-size: 1.2em; /* Tăng cỡ chữ footer */
+            margin: 10px 0;
+        }
+        footer.visible { opacity: 1; transform: translateY(0); }
+
+        /* Responsive: Điều chỉnh cỡ chữ trên mobile */
+        @media (max-width: 768px) {
+            body { font-size: 14px; } /* Giảm cỡ chữ cơ bản trên mobile */
+            header h1 { font-size: 2.2em; }
+            header p { font-size: 1.1em; }
+            section { padding: 25px; margin: 20px auto; }
+            section h2 { font-size: 1.8em; }
+            section h3 { font-size: 1.3em; }
+            ul li { font-size: 1em; }
+            .gallery img { max-width: 100%; }
+            .cta { padding: 15px 30px; font-size: 1.1em; }
+            footer p { font-size: 1.1em; }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Floating leaves -->
+<div class="leaf">🍃</div>
+<div class="leaf">🍂</div>
+<div class="leaf">🍃</div>
+
+<header>
+    <h1>🌱 Hiệp Hợp Vì Bảo Vệ Môi Trường</h1>
+    <p><strong>Vì một tương lai xanh – sạch – bền vững</strong></p>
+    <p>Môi trường là nền tảng của sự sống và phát triển bền vững của nhân loại.</p>
+</header>
+
+<section>
+    <h2>🌍 Thông Điệp Cốt Lõi</h2>
+    <p>
+        Chúng tôi tin rằng bảo vệ môi trường không phải là lựa chọn,
+        mà là trách nhiệm chung của toàn xã hội.
+        Khi con người sống hài hòa với thiên nhiên,
+        sự phát triển mới thực sự bền vững.
+    </p>
+</section>
+
+<section>
+    <h2>🎯 Tầm Nhìn – Sứ Mệnh – Giá Trị</h2>
+    <h3>🌱 Tầm nhìn</h3>
+    <p>Hướng tới một xã hội phát triển hài hòa với thiên nhiên.</p>
+
+    <h3>🎯 Sứ mệnh</h3>
+    <ul>
+        <li>Nâng cao nhận thức cộng đồng</li>
+        <li>Thúc đẩy lối sống xanh</li>
+        <li>Kết nối cá nhân và tổ chức cùng hành động</li>
+    </ul>
+
+    <h3>💚 Giá trị cốt lõi</h3>
+    <ul>
+        <li>Trách nhiệm</li>
+        <li>Hành động</li>
+        <li>Hợp tác</li>
+        <li>Bền vững</li>
+    </ul>
+</section>
+
+<div class="wave">
+<svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+  <path d="M0,40 C120,60 360,20 720,40 1080,60 1320,20 1440,30 L1440,0 L0,0 Z"
+        fill="#ffffff"></path>
+</svg>
+</div>
+
+<section>
+    <h2>📊 Những Con Số Đáng Suy Ngẫm</h2>
+    <ul>
+        <li>Hàng triệu tấn rác thải nhựa thải ra mỗi năm</li>
+        <li>Nhiều diện tích rừng đang bị suy giảm</li>
+        <li>Ô nhiễm môi trường gây ảnh hưởng nghiêm trọng đến sức khỏe</li>
+    </ul>
+    <div class="highlight">
+        Nếu không hành động hôm nay, cái giá phải trả trong tương lai sẽ rất lớn.
+    </div>
+</section>
+
+<section>
+    <h2>♻️ Bạn Có Thể Làm Gì?</h2>
+    <ul>
+        <li>Sử dụng túi vải, bình nước cá nhân</li>
+        <li>Phân loại rác và tái chế</li>
+        <li>Tiết kiệm điện, nước</li>
+        <li>Lan tỏa lối sống xanh</li>
+    </ul>
+</section>
+
+<section id="gallery">
+    <h2>🖼️ Hình Ảnh Truyền Cảm Hứng</h2>
+    <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=500&q=60" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=500&q=60" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=500&q=60" loading="lazy">
+    </div>
+</section>
+
+<section>
+    <h2>🌿 Cam Kết Hành Động</h2>
+    <p>
+        Mỗi hành động nhỏ của bạn hôm nay sẽ tạo nên sự thay đổi lớn cho môi trường ngày mai.
+    </p>
+    <a href="#footer" class="cta" aria-label="Cam kết bảo vệ môi trường">
+        💚 Tôi Cam Kết Hành Động
+    </a>
+</section>
+
+<footer id="footer">
+    <p>
+        “Thiên nhiên không cần con người, nhưng con người không thể tồn tại nếu thiếu thiên nhiên.”
+    </p>
+    <p>Chung tay vì một Trái Đất xanh – sạch – bền vững 🌍</p>
+</footer>
+
+<script>
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll("header, section, footer")
+        .forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
+
